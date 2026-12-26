@@ -132,5 +132,5 @@ python3 scripts/gen_assets.py
 
 ## Qué no incluye (por diseño)
 
-Blog, carreras, casos de estudio, newsletter, formularios de contacto (solo correo directo),
+Blog, carreras, casos de estudio, newsletter, formularios de contacto (solo correo y WhatsApp directos),
 chat/widget de soporte, multilenguaje y modo oscuro. Ver la especificación funcional.
