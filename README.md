@@ -27,6 +27,7 @@ El contenido está en español; los nombres de archivo y las rutas están en ing
     ├── logo.png        (logo horizontal de marca: marca circular + "MARZ LABS")
     ├── styles.css      (hoja de estilos única)
     ├── menu.js         (menú móvil, mejora progresiva)
+    ├── whatsapp.svg    (ícono de los botones de WhatsApp)
     ├── og-image.png    (1200×630, tarjeta social)
     └── fonts/
         └── inter-latin.woff2  (Inter variable, subconjunto latin, auto-alojada)

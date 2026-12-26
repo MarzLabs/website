@@ -26,6 +26,9 @@
   --accent:        #db7851;      /* terracota de marca (logo); solo gráficos/decorativo */
   --accent-ink:    #b5532f;      /* terracota accesible para texto y enlaces (AA sobre --bg) */
   --accent-strong: #8f3f22;      /* acento en hover / estados activos */
+  --whatsapp:      #0f6b47;      /* verde del botón flotante de WhatsApp (AA sobre --surface) */
+  --whatsapp-line: #b7dcc9;      /* borde del botón flotante */
+  --whatsapp-soft: #eef8f2;      /* fondo del botón flotante en hover */
 
   /* Tipografía */
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
@@ -294,6 +297,44 @@ p:last-child { margin-bottom: 0; }
   color: #fff;
 }
 
+/* Ícono de WhatsApp: toma el color del texto que lo contiene. */
+.icon-whatsapp {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  -webkit-mask: url("/assets/whatsapp.svg") center / contain no-repeat;
+  mask: url("/assets/whatsapp.svg") center / contain no-repeat;
+}
+.button .icon-whatsapp { margin-right: 0.6rem; }
+
+/* Botón flotante de WhatsApp, visible en todas las páginas. */
+.whatsapp-float {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 40;                   /* debajo del menú móvil (50) */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--whatsapp-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--whatsapp);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  transition: background-color 0.15s ease;
+}
+.whatsapp-float:hover {
+  background: var(--whatsapp-soft);
+  color: var(--whatsapp);
+}
+.whatsapp-float:focus-visible { border-radius: 999px; }
+
 /* Fila de acciones (botón + enlaces secundarios). */
 .product-actions {
   display: flex;
@@ -537,6 +578,12 @@ p:last-child { margin-bottom: 0; }
   .data-table th { width: 9rem; padding-right: 1rem; }
   .section { padding-block: 2.75rem; }
   .section-lead { padding-top: 3rem; padding-bottom: 2.5rem; }
+
+  /* En celular el botón flotante es solo el ícono, y el pie le deja espacio. */
+  .whatsapp-float { right: 1rem; bottom: 1rem; padding: 0.8rem; }
+  .whatsapp-float .icon-whatsapp { width: 1.5rem; height: 1.5rem; }
+  .whatsapp-float-label { display: none; }
+  .site-footer { padding-bottom: 5.5rem; }
 }
 
 /* Sin JS: la navegación siempre es visible (sin hamburguesa). */
